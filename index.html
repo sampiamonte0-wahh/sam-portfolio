@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'none'; form-action 'self'; frame-src https://doope.link https://doope.sh https://www.youtube-nocookie.com/embed/ https://www.youtube.com/embed/ https://player.vimeo.com/video/ https://www.google.com/maps/embed https://www.google.com/maps https://calendly.com https://cal.com https://open.spotify.com/embed/; object-src 'none'; base-uri 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sam D. Piamonte · Introduction to Computing Portfolio</title>
+<meta name="description" content="The digital portfolio of Sam D. Piamonte, BSIT-1D at Granby Colleges of Science & Technology: lessons, activities, quizzes, exams and reflections from Introduction to Computing.">
+<meta property="og:title" content="Sam D. Piamonte · Introduction to Computing Portfolio">
+<meta property="og:description" content="A scrapbook of lessons, activities, assessments and reflections from BSIT-1D, Granby Colleges of Science & Technology.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#FBF7EE;
+  --champagne:#EFE2C8;
+  --champagne-2:#E6D4B2;
+  --gold:#C9A35E;
+  --gold-ink:#7E5F2C;
+  --kraft:#A47E57;
+  --ink:#3E2A1E;
+  --ink-soft:#5E4636;
+  --line:#D8C6A3;
+  --shadow:0 1px 2px rgba(62,42,30,.08),0 10px 24px -8px rgba(62,42,30,.22);
+  --display:"Cormorant Garamond",Georgia,serif;
+  --body:"Lora",Georgia,serif;
+  --hand:"Caveat","Segoe Script",cursive;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{
+  margin:0;font-family:var(--body);color:var(--ink);line-height:1.7;font-size:1.02rem;
+  background-color:var(--ivory);
+  background-image:
+    radial-gradient(rgba(164,126,87,.07) 1px,transparent 1.2px),
+    radial-gradient(rgba(164,126,87,.05) 1px,transparent 1.2px);
+  background-size:22px 22px,31px 31px;background-position:0 0,11px 15px;
+}
+img{max-width:100%;display:block}
+a{color:var(--gold-ink)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--ivory);padding:.6rem 1rem;z-index:99}
+.skip:focus{left:1rem;top:1rem}
+.wrap{width:min(1120px,92vw);margin-inline:auto}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.1;margin:0}
+.hand{font-family:var(--hand);font-weight:500}
+
+/* ---------- NAV ---------- */
+header.site{position:sticky;top:0;z-index:50;background:rgba(251,247,238,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--ink)}
+.seal{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--champagne);font-family:var(--display);font-weight:700;font-size:1.05rem;box-shadow:inset 0 0 0 3px var(--ink),inset 0 0 0 4px var(--gold)}
+.brand b{font-family:var(--display);font-size:1.25rem;font-weight:700;display:block;line-height:1}
+.brand small{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.menu{display:flex;gap:.25rem;list-style:none;margin:0;padding:0}
+.menu a{display:block;padding:.45rem .8rem;border-radius:999px;text-decoration:none;color:var(--ink);font-size:.92rem;transition:background .2s}
+.menu a:hover,.menu a.active{background:var(--champagne)}
+.toggle{display:none;background:none;border:1px solid var(--line);border-radius:10px;padding:.5rem .65rem;color:var(--ink);cursor:pointer}
+.toggle svg{display:block}
+@media (max-width:860px){
+  .toggle{display:block}
+  .menu{position:absolute;left:0;right:0;top:100%;flex-direction:column;background:var(--ivory);border-bottom:1px solid var(--line);padding:.5rem 4vw 1rem;display:none}
+  .menu.open{display:flex}
+  .menu a{border-radius:10px;padding:.7rem .9rem}
+}
+
+/* ---------- SHARED ---------- */
+section{position:relative;padding:5.5rem 0}
+.kicker{display:inline-flex;align-items:center;gap:.6rem;font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-ink);font-weight:600}
+.kicker::before{content:"";width:28px;height:1px;background:var(--gold)}
+.sec-head{display:grid;gap:.8rem;margin-bottom:2.8rem;max-width:720px}
+.sec-head h2{font-size:clamp(2.2rem,5vw,3.4rem)}
+.sec-head h2 em{font-style:italic;color:var(--kraft)}
+.sec-head p{margin:0;color:var(--ink-soft)}
+.num{font-family:var(--display);font-style:italic;color:var(--gold);font-size:1.1rem}
+
+.paper{background:#FFFCF5;box-shadow:var(--shadow);position:relative}
+.tape{position:absolute;width:110px;height:28px;background:rgba(201,163,94,.45);top:-13px;left:50%;transform:translateX(-50%) rotate(-3deg);
+  -webkit-mask:linear-gradient(90deg,transparent 0 3px,#000 3px calc(100% - 3px),transparent calc(100% - 3px)),repeating-linear-gradient(0deg,#000 0 3px,transparent 3px 5px);
+  mask:linear-gradient(90deg,transparent 0 3px,#000 3px calc(100% - 3px),transparent calc(100% - 3px));
+  box-shadow:0 1px 2px rgba(62,42,30,.1)}
+.tape.r{transform:translateX(-50%) rotate(4deg);background:rgba(164,126,87,.35)}
+
+/* torn edges */
+.torn-top,.torn-bottom{position:absolute;left:0;right:0;height:22px;background:inherit;z-index:1}
+.champ{background:var(--champagne)}
+.champ .torn-top{top:-21px;clip-path:polygon(0 100%,0 55%,3% 30%,6% 60%,9% 25%,13% 55%,16% 20%,20% 50%,24% 30%,27% 65%,31% 25%,35% 55%,38% 15%,42% 50%,46% 30%,50% 60%,53% 20%,57% 55%,61% 35%,64% 60%,68% 20%,72% 55%,75% 30%,79% 62%,83% 25%,86% 52%,90% 18%,94% 50%,97% 30%,100% 55%,100% 100%)}
+.champ .torn-bottom{bottom:-21px;clip-path:polygon(0 0,100% 0,100% 45%,97% 70%,94% 40%,90% 78%,86% 45%,83% 72%,79% 38%,75% 70%,72% 42%,68% 80%,64% 40%,61% 65%,57% 45%,53% 80%,50% 40%,46% 70%,42% 48%,38% 85%,35% 45%,31% 75%,27% 35%,24% 70%,20% 50%,16% 80%,13% 45%,9% 75%,6% 40%,3% 70%,0 45%)}
+
+/* placeholders */
+.ph{border:2px dashed var(--kraft);border-radius:14px;background:repeating-linear-gradient(135deg,var(--champagne) 0 12px,#F4EAD6 12px 24px);display:grid;place-items:center;text-align:center;color:var(--ink-soft);padding:1rem;font-size:.85rem}
+.ph svg{width:34px;height:34px;margin:0 auto .4rem;color:var(--kraft)}
+.ph strong{display:block;font-family:var(--hand);font-size:1.4rem;color:var(--ink);line-height:1.1}
+.todo{display:inline-block;font-family:var(--hand);font-size:1.1rem;color:var(--gold-ink);background:rgba(201,163,94,.18);padding:0 .45rem;border-radius:4px}
+
+/* ---------- HERO ---------- */
+.hero{padding:4.5rem 0 6.5rem;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:3.5rem;align-items:center}
+.hero h1{font-size:clamp(3rem,8vw,5.8rem);letter-spacing:-.01em;margin:.8rem 0 .2rem}
+.hero h1 span{display:block;font-style:italic;color:var(--kraft);font-weight:500}
+.hero .sub{font-family:var(--hand);font-size:1.7rem;color:var(--gold-ink);margin:0 0 1.4rem}
+.hero p.lede{max-width:52ch;color:var(--ink-soft);margin:0 0 1.8rem}
+.idcard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:1px solid var(--line);background:#FFFCF5;border-radius:6px;max-width:520px;box-shadow:var(--shadow)}
+.idcard div{padding:.85rem 1rem;border-bottom:1px dashed var(--line)}
+.idcard div:nth-child(odd){border-right:1px dashed var(--line)}
+.idcard div:nth-last-child(-n+2){border-bottom:0}
+.idcard dt{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-ink);font-weight:600}
+.idcard dd{margin:.15rem 0 0;font-family:var(--display);font-size:1.18rem;font-weight:600;line-height:1.25}
+.idcard .wide{grid-column:1/-1;border-right:0!important}
+.btns{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.5rem;border-radius:999px;text-decoration:none;font-weight:600;font-size:.95rem;border:1.5px solid var(--ink);transition:transform .2s,background .2s,color .2s}
+.btn.solid{background:var(--ink);color:var(--ivory)}
+.btn.solid:hover{background:#2c1d14;transform:translateY(-2px)}
+.btn.ghost{color:var(--ink)}
+.btn.ghost:hover{background:var(--champagne);transform:translateY(-2px)}
+
+.polaroid-stack{position:relative;min-height:460px}
+.polaroid{background:#FFFDF8;padding:14px 14px 56px;box-shadow:var(--shadow);position:absolute;width:min(300px,70%)}
+.polaroid .ph{aspect-ratio:4/5;border-radius:4px}
+.polaroid figcaption{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-family:var(--hand);font-size:1.45rem;color:var(--ink)}
+.p1{top:10px;right:6%;transform:rotate(4deg);z-index:2}
+.p2{top:120px;left:0;transform:rotate(-6deg);width:min(220px,52%)}
+.p2 .ph{aspect-ratio:1}
+.stamp{position:absolute;bottom:0;right:0;width:130px;height:130px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;text-align:center;font-family:var(--display);font-weight:700;color:var(--gold-ink);transform:rotate(-12deg);background:rgba(251,247,238,.7);z-index:3;font-size:.8rem;letter-spacing:.12em;line-height:1.3}
+.stamp b{display:block;font-size:1.8rem;letter-spacing:0;font-style:italic}
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:1fr}
+  .polaroid-stack{min-height:420px;max-width:440px;margin-inline:auto;width:100%}
+}
+
+/* ---------- ABOUT ---------- */
+.about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:3rem;align-items:start}
+.portrait{padding:16px 16px 60px;transform:rotate(-2deg);max-width:360px}
+.portrait .ph{aspect-ratio:3/4;border-radius:4px}
+.portrait figcaption{position:absolute;bottom:16px;left:0;right:0;text-align:center;font-family:var(--hand);font-size:1.5rem}
+.letter{padding:2.2rem 2.2rem 2.2rem 3.4rem;border-radius:4px;
+  background:
+    linear-gradient(90deg,transparent 2.2rem,rgba(201,100,80,.35) 2.2rem,rgba(201,100,80,.35) calc(2.2rem + 1px),transparent calc(2.2rem + 1px)),
+    repeating-linear-gradient(#FFFCF5 0 31px,#E8DCC3 31px 32px);
+  background-color:#FFFCF5;line-height:32px}
+.letter h3{font-size:1.9rem;line-height:32px;margin-bottom:32px}
+.letter p{margin:0 0 32px}
+.letter .sig{font-family:var(--hand);font-size:1.8rem;color:var(--kraft)}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.6rem;margin-top:3.5rem}
+.note{padding:1.8rem 1.4rem 1.4rem;border-radius:3px}
+.note:nth-child(1){transform:rotate(-1.4deg);background:#FFF7E3}
+.note:nth-child(2){transform:rotate(1.1deg);background:#F7EEDD}
+.note:nth-child(3){transform:rotate(-.8deg);background:#FFF9EC}
+.note:nth-child(4){transform:rotate(1.6deg);background:#F3E7CF}
+.note:nth-child(5){transform:rotate(-1deg);background:#FFF7E3}
+.note h3{font-size:1.5rem;display:flex;align-items:center;gap:.5rem;margin-bottom:.5rem}
+.note h3 svg{width:22px;height:22px;color:var(--kraft);flex:none}
+.note ul{margin:.4rem 0 0;padding:0;list-style:none}
+.note li{border-bottom:1px dashed var(--line);padding:.35rem 0;font-family:var(--hand);font-size:1.3rem;color:var(--ink-soft)}
+.note p{margin:0;color:var(--ink-soft);font-size:.92rem}
+@media (max-width:860px){.about-grid{grid-template-columns:1fr}.portrait{margin-inline:auto}.letter{padding:1.6rem 1.4rem 1.6rem 2.8rem;background-position:-0.6rem 0,0 0}}
+
+/* ---------- LESSONS ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2.2rem}
+.filters button{font:inherit;font-size:.88rem;padding:.5rem 1rem;border-radius:999px;border:1px solid var(--kraft);background:transparent;color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.filters button[aria-pressed="true"],.filters button:hover{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:2rem 1.6rem}
+.frame{padding:12px 12px 16px;border-radius:2px;transition:transform .25s}
+.frame:nth-child(3n+1){transform:rotate(-1.2deg)}
+.frame:nth-child(3n+2){transform:rotate(.9deg)}
+.frame:nth-child(3n){transform:rotate(-.4deg)}
+.frame:hover{transform:rotate(0) translateY(-4px)}
+.frame .ph{aspect-ratio:4/3;border-radius:3px}
+.frame .tag{display:inline-block;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--gold-ink);margin-top:.8rem}
+.frame h3{font-size:1.35rem;margin:.15rem 0 .25rem}
+.frame p{margin:0;font-size:.88rem;color:var(--ink-soft)}
+.frame[hidden]{display:none}
+.hint{margin-top:2.4rem;display:flex;gap:.8rem;align-items:flex-start;padding:1rem 1.2rem;border-left:3px solid var(--gold);background:rgba(239,226,200,.55);border-radius:0 8px 8px 0;font-size:.9rem;color:var(--ink-soft)}
+.hint svg{flex:none;width:22px;height:22px;color:var(--kraft);margin-top:2px}
+
+/* ---------- QUIZZES ---------- */
+.exam-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.8rem}
+.exam{padding:1.6rem;border-radius:3px;border-top:6px solid var(--kraft)}
+.exam header{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:1rem}
+.exam h3{font-size:1.5rem}
+.exam .type{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-ink);font-weight:600}
+.score{width:78px;height:78px;flex:none;border-radius:50%;border:2px solid #A0473A;color:#8E3A2E;display:grid;place-items:center;text-align:center;font-family:var(--hand);font-size:1.35rem;line-height:1;transform:rotate(-8deg)}
+.score small{display:block;font-family:var(--body);font-size:.55rem;letter-spacing:.14em;text-transform:uppercase}
+.exam .ph{aspect-ratio:8.5/11;max-height:240px;width:100%;border-radius:3px}
+.exam dl{display:grid;grid-template-columns:auto 1fr;gap:.3rem .8rem;margin:1rem 0 0;font-size:.88rem}
+.exam dt{color:var(--gold-ink);font-weight:600}
+.exam dd{margin:0;border-bottom:1px dotted var(--kraft);min-height:1.5em;font-family:var(--hand);font-size:1.15rem;line-height:1.3}
+.record{margin-top:3.5rem;padding:2rem;border-radius:4px;overflow-x:auto}
+.record h3{font-size:1.8rem;margin-bottom:.3rem}
+.record > p{margin:0 0 1.2rem;color:var(--ink-soft);font-size:.92rem}
+table{width:100%;border-collapse:collapse;min-width:560px;font-size:.92rem}
+th{font-family:var(--display);font-size:1.05rem;text-align:left;padding:.7rem .8rem;border-bottom:2px solid var(--ink);font-weight:700}
+td{padding:.75rem .8rem;border-bottom:1px dashed var(--line);color:var(--ink-soft)}
+td.blank{font-family:var(--hand);font-size:1.2rem;color:var(--kraft)}
+tbody tr:nth-child(even){background:rgba(239,226,200,.35)}
+
+/* ---------- REFLECTION ---------- */
+.journal{display:grid;grid-template-columns:1fr 1fr;border-radius:6px;overflow:hidden;box-shadow:0 30px 60px -25px rgba(62,42,30,.45);position:relative}
+.journal::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:40px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(62,42,30,.14),transparent);z-index:2;pointer-events:none}
+.page{padding:2.6rem 2.4rem;background:repeating-linear-gradient(#FFFCF5 0 33px,#EADFC8 33px 34px);background-color:#FFFCF5;line-height:34px}
+.page.left{background-color:#FFFAF0}
+.page h3{font-size:1.8rem;line-height:34px;margin-bottom:34px;display:flex;align-items:baseline;gap:.6rem}
+.prompt{margin:0 0 34px}
+.prompt b{display:block;font-family:var(--display);font-size:1.25rem;color:var(--ink)}
+.prompt span{font-family:var(--hand);font-size:1.35rem;color:var(--kraft)}
+.pressed{position:absolute;right:1.4rem;bottom:1.2rem;width:70px;opacity:.55;z-index:3}
+@media (max-width:860px){.journal{grid-template-columns:1fr}.journal::before{display:none}.page{padding:2rem 1.5rem}}
+.quote{margin:4rem auto 0;max-width:760px;text-align:center}
+.quote p{font-family:var(--display);font-style:italic;font-size:clamp(1.5rem,3.4vw,2.2rem);line-height:1.35;margin:0}
+.quote cite{display:block;margin-top:.8rem;font-style:normal;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-ink)}
+
+/* ---------- GUESTBOOK ---------- */
+.guest{display:grid;grid-template-columns:.9fr 1.1fr;gap:3rem;align-items:start}
+.guest .intro p{color:var(--ink-soft)}
+form.card{padding:2.2rem;border-radius:4px}
+.field{display:grid;gap:.35rem;margin-bottom:1.1rem}
+label,.legend{font-weight:600;font-size:.9rem}
+input[type=text],input[type=email],textarea,select{font:inherit;font-size:.98rem;width:100%;padding:.75rem .9rem;border:1px solid var(--line);border-radius:8px;background:var(--ivory);color:var(--ink)}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,163,94,.3)}
+textarea{min-height:130px;resize:vertical}
+fieldset{border:0;padding:0;margin:0 0 1.2rem}
+.stars{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.4rem}
+.stars label{display:flex;align-items:center;gap:.3rem;padding:.35rem .7rem;border:1px solid var(--line);border-radius:999px;font-weight:500;cursor:pointer;background:var(--ivory)}
+.stars input{accent-color:var(--kraft)}
+button.submit{font:inherit;font-weight:600;background:var(--ink);color:var(--ivory);border:0;padding:.9rem 1.8rem;border-radius:999px;cursor:pointer;transition:transform .2s}
+button.submit:hover{transform:translateY(-2px)}
+.opt{font-weight:400;color:var(--ink-soft);font-size:.8rem}
+@media (max-width:860px){.guest{grid-template-columns:1fr}}
+
+footer{background:var(--ink);color:var(--champagne);padding:3rem 0 2.4rem;position:relative;margin-top:2rem}
+footer .torn-top{top:-21px;background:var(--ink);clip-path:polygon(0 100%,0 55%,4% 25%,8% 60%,12% 30%,17% 58%,21% 22%,26% 55%,30% 35%,35% 65%,40% 25%,45% 55%,49% 18%,54% 52%,58% 32%,63% 62%,67% 28%,72% 55%,77% 30%,81% 60%,86% 22%,90% 50%,95% 28%,100% 55%,100% 100%)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.5rem;align-items:center}
+.foot b{font-family:var(--display);font-size:1.6rem;display:block;color:var(--ivory)}
+.foot p{margin:0;font-size:.88rem;opacity:.85}
+.foot a{color:var(--gold)}
+.foot nav a{color:var(--champagne);text-decoration:none;margin-left:1.1rem;font-size:.88rem}
+.foot nav a:hover{color:var(--gold)}
+.foot nav a:first-child{margin-left:0}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#home" aria-label="Sam D. Piamonte, back to top">
+      <span class="seal" aria-hidden="true">SP</span>
+      <span><b>Sam D. Piamonte</b><small>BSIT-1D · Portfolio</small></span>
+    </a>
+    <button class="toggle" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <ul class="menu" id="menu">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About Me</a></li>
+      <li><a href="#lessons">Lessons &amp; Activities</a></li>
+      <li><a href="#assessments">Quizzes &amp; Exams</a></li>
+      <li><a href="#reflection">Reflection</a></li>
+      <li><a href="#guestbook">Guestbook</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HOME ============ -->
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker">Digital Portfolio · Introduction to Computing</span>
+      <h1>Sam D. <span>Piamonte</span></h1>
+      <p class="sub">a scrapbook of my first steps in IT</p>
+      <p class="lede">Welcome to my portfolio! This portfolio showcases my journey and the work I have completed in Introduction to Computing throughout the semester, from the preliminary period to the midterm, semifinals, and finals. It includes classroom activities, quizzes, examinations, and personal reflections on the subject.</p>
+      <dl class="idcard">
+        <div class="wide"><dt>Student</dt><dd>Sam D. Piamonte</dd></div>
+        <div class="wide"><dt>Course</dt><dd>Bachelor of Science in Information Technology</dd></div>
+        <div><dt>Section</dt><dd>BSIT-1D</dd></div>
+        <div><dt>Subject</dt><dd>Introduction to Computing</dd></div>
+        <div class="wide"><dt>School</dt><dd>Granby Colleges of Science &amp; Technology</dd></div>
+      </dl>
+      <div class="btns">
+        <a class="btn solid" href="#lessons">Open the portfolio
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn ghost" href="#about">About me</a>
+      </div>
+    </div>
+
+    <div class="polaroid-stack" aria-label="Photo frames for Sam's pictures">
+      <figure class="polaroid p1">
+        <span class="tape" aria-hidden="true"></span>
+        <img src="assets/376.jpg" alt="Portrait of Sam D. Piamonte" style="aspect-ratio:4/5;width:100%;object-fit:cover;border-radius:4px">
+        <figcaption>hello, I'm Sam!</figcaption>
+      </figure>
+      <figure class="polaroid p2">
+        <span class="tape r" aria-hidden="true"></span>
+        <div class="ph" role="img" aria-label="Frame reserved for a photo of Sam's classroom or school">
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v9h14v-9M10 19v-5h4v5"/></svg><strong>Campus photo</strong></div>
+        </div>
+        <figcaption>my school</figcaption>
+      </figure>
+      <div class="stamp" aria-hidden="true"><span>BSIT<b>1-D</b>GCST</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="champ" id="about">
+  <span class="torn-top" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker"><span class="num">01</span> About Me</span>
+      <h2>A little about the <em>person</em> behind the pages</h2>
+      <p>Who I am, what I enjoy, and what I hope to become as a future IT professional.</p>
+    </div>
+
+    <div class="about-grid">
+      <figure class="paper portrait">
+        <span class="tape" aria-hidden="true"></span>
+        <img src="assets/376-2.jpg" alt="Sam D. Piamonte" style="aspect-ratio:3/4;width:100%;object-fit:cover;border-radius:4px">
+        <figcaption>— Sam D. Piamonte</figcaption>
+      </figure>
+
+      <article class="paper letter">
+        <h3>Dear reader,</h3>
+        <p>My name is Sam D. Piamonte, and I am a first-year Bachelor of Science in Information Technology student at Granby Colleges of Science &amp; Technology, in section BSIT-1D.</p>
+        <p>This portfolio is my record of Introduction to Computing — the course where I am building the foundation for everything that comes next in IT.</p>
+        <p>Outside of class, you'll usually find me at the gym, out on a motorcycle ride, or taking a quick trip out into nature. In my downtime I like listening to music, watching movies and playing games — and lately, troubleshooting devices and even motorcycle repair and wall painting have become skills I enjoy putting to use.</p>
+        <p class="sig">Sam</p>
+      </article>
+    </div>
+
+    <div class="notes">
+      <div class="paper note">
+        <span class="tape" aria-hidden="true"></span>
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 5.5-7 10-7 10z"/></svg>Interests</h3>
+        <ul><li>Gym Workout</li><li>Motorcycles</li><li>Nature Trip</li></ul>
+      </div>
+      <div class="paper note">
+        <span class="tape r" aria-hidden="true"></span>
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg>Skills</h3>
+        <ul><li>Troubleshooting Devices</li><li>Motorcycle Repair</li><li>Wall Painting</li></ul>
+      </div>
+      <div class="paper note">
+        <span class="tape" aria-hidden="true"></span>
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M8.5 14.5a4.5 4.5 0 007 0"/></svg>Hobbies</h3>
+        <ul><li>Listening to Music</li><li>Watching Movies</li><li>Playing Games</li></ul>
+      </div>
+      <div class="paper note">
+        <span class="tape r" aria-hidden="true"></span>
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Learning Goals</h3>
+        <ul><li>For this course: to understand the basics of computers and complete all my activities with quality and on time.</li><li>For this year: to improve my computer skills, become more confident, and learn how to manage my time better.</li><li>Long-term IT goal: to finish my BSIT degree and use my skills to build a stable career and help others with technology.</li></ul>
+      </div>
+    </div>
+  </div>
+  <span class="torn-bottom" aria-hidden="true"></span>
+</section>
+
+<!-- ============ LESSONS ============ -->
+<section id="lessons">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker"><span class="num">02</span> Lessons &amp; Activities</span>
+      <h2>Work from the <em>classroom</em></h2>
+      <p>Classroom activities, assignments and submitted projects — each frame holds one piece of work from Introduction to Computing.</p>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filter the gallery">
+      <button type="button" data-filter="all" aria-pressed="true">All work</button>
+      <button type="button" data-filter="activity" aria-pressed="false">Activities</button>
+      
+      <button type="button" data-filter="assignment" aria-pressed="false">Assignments</button>
+      
+      <button type="button" data-filter="project" aria-pressed="false">Projects</button>
+    </div>
+
+    <div class="gallery" id="gallery">
+      <article class="paper frame" data-cat="activity">
+        <div class="ph" role="img" aria-label="Frame reserved for a classroom activity photo"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/></svg><strong>Activity photo</strong></div></div>
+        <span class="tag">Classroom Activity</span>
+        <h3>Activity No. __</h3>
+        <p>Add the activity title, date and a short description of what you did.</p>
+      </article>
+      <article class="paper frame" data-cat="activity">
+        <div class="ph" role="img" aria-label="Frame reserved for a classroom activity photo"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/></svg><strong>Activity photo</strong></div></div>
+        <span class="tag">Classroom Activity</span>
+        <h3>Activity No. __</h3>
+        <p>Add the activity title, date and a short description of what you did.</p>
+      </article>
+      
+      
+      <article class="paper frame" data-cat="assignment">
+        <div class="ph" role="img" aria-label="Frame reserved for a submitted assignment"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 4h6v3H9z"/><path d="M7 5H5v16h14V5h-2M9 13l2 2 4-4"/></svg><strong>Assignment</strong></div></div>
+        <span class="tag">Assignment</span>
+        <h3>Assignment No. __</h3>
+        <p>Add the assignment title, due date and what it asked you to do.</p>
+      </article>
+      
+      
+      <article class="paper frame" data-cat="project">
+        <div class="ph" role="img" aria-label="Frame reserved for a photo of a submitted project"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><strong>Project photo</strong></div></div>
+        <span class="tag">Submitted Project</span>
+        <h3>Project title</h3>
+        <p>Add the project name, what you built and the tools you used.</p>
+      </article>
+    </div>
+
+    <p class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
+    Each striped frame is ready for one of my school outputs. As I finish new work this semester, photos and scans of it will take their place here.</p>
+  </div>
+</section>
+
+<!-- ============ QUIZZES & EXAMS ============ -->
+<section class="champ" id="assessments">
+  <span class="torn-top" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker"><span class="num">03</span> Quizzes &amp; Exams</span>
+      <h2>Papers, scores &amp; <em>assessments</em></h2>
+      <p>My checked quiz papers and examination papers, with the scores and feedback that show where I stand and where I can improve.</p>
+    </div>
+
+    <div class="exam-grid">
+      <article class="paper exam">
+        <header>
+          <div><span class="type">Quiz</span><h3>Quiz No. 1</h3></div>
+          <div class="score" aria-label="Score not yet added"><span>__/__<small>score</small></span></div>
+        </header>
+        <div class="ph" role="img" aria-label="Frame reserved for a scan of a quiz paper"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12l2 2 4-4"/></svg><strong>Quiz paper scan</strong></div></div>
+        <dl><dt>Topic</dt><dd></dd><dt>Date</dt><dd></dd></dl>
+      </article>
+      <article class="paper exam">
+        <header>
+          <div><span class="type">Quiz</span><h3>Quiz No. __</h3></div>
+          <div class="score" aria-label="Score not yet added"><span>__/__<small>score</small></span></div>
+        </header>
+        <div class="ph" role="img" aria-label="Frame reserved for a scan of a quiz paper"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12l2 2 4-4"/></svg><strong>Quiz paper scan</strong></div></div>
+        <dl><dt>Topic</dt><dd></dd><dt>Date</dt><dd></dd></dl>
+      </article>
+      <article class="paper exam">
+        <header>
+          <div><span class="type">Examination</span><h3>Midterm Exam</h3></div>
+          <div class="score" aria-label="Score not yet added"><span>__/__<small>score</small></span></div>
+        </header>
+        <div class="ph" role="img" aria-label="Frame reserved for a scan of the midterm examination paper"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 9h7M9 13h7M9 17h4"/></svg><strong>Exam paper scan</strong></div></div>
+        <dl><dt>Coverage</dt><dd></dd><dt>Date</dt><dd></dd></dl>
+      </article>
+      <article class="paper exam">
+        <header>
+          <div><span class="type">Examination</span><h3>Final Exam</h3></div>
+          <div class="score" aria-label="Score not yet added"><span>__/__<small>score</small></span></div>
+        </header>
+        <div class="ph" role="img" aria-label="Frame reserved for a scan of the final examination paper"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 9h7M9 13h7M9 17h4"/></svg><strong>Exam paper scan</strong></div></div>
+        <dl><dt>Coverage</dt><dd></dd><dt>Date</dt><dd></dd></dl>
+      </article>
+    </div>
+
+    
+  </div>
+  <span class="torn-bottom" aria-hidden="true"></span>
+</section>
+
+<!-- ============ REFLECTION ============ -->
+<section id="reflection">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker"><span class="num">04</span> Reflection &amp; Learnings</span>
+      <h2>Looking back, <em>looking forward</em></h2>
+      <p>My honest thoughts on the semester: what I experienced, what was hard, and what I now know and can do that I couldn't before.</p>
+    </div>
+
+    <div class="journal">
+      <div class="page left">
+        <h3><span class="num">i.</span> The journey</h3>
+        <p class="prompt"><b>My learning experience</b><span>Write how Introduction to Computing felt from the first day to now.</span></p>
+        <p class="prompt"><b>Challenges I faced</b><span>Write about the topics or tasks that were hardest, and how you worked through them.</span></p>
+      </div>
+      <div class="page">
+        <h3><span class="num">ii.</span> What I carry forward</h3>
+        <p class="prompt"><b>Knowledge gained</b><span>List the key ideas about computing you now understand.</span></p>
+        <p class="prompt"><b>Skills developed</b><span>Name the practical skills you built — and how you'll use them next.</span></p>
+        <svg class="pressed" viewBox="0 0 80 80" aria-hidden="true"><g fill="none" stroke="#A47E57" stroke-width="1.4" stroke-linecap="round"><path d="M40 76V30"/><path d="M40 52c-10-2-16-10-16-18 8 0 15 6 16 18zM40 44c9-2 15-9 15-17-8 0-14 6-15 17zM40 32c-6-3-9-9-8-16 6 2 9 8 8 16z"/></g></svg>
+      </div>
+    </div>
+
+    <figure class="quote">
+      <blockquote><p>“Every file I save here is a small proof that I am learning — one lesson, one activity, one page at a time.”</p></blockquote>
+      <cite>Portfolio motto</cite>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ GUESTBOOK ============ -->
+<section class="champ" id="guestbook">
+  <span class="torn-top" aria-hidden="true"></span>
+  <div class="wrap guest">
+    <div class="intro">
+      <span class="kicker"><span class="num">05</span> Guestbook</span>
+      <h2 style="font-size:clamp(2.2rem,5vw,3.2rem);margin:.8rem 0 1rem">Leave a note in my <em style="color:var(--kraft)">scrapbook</em></h2>
+      <p>Classmates, teachers and visitors — I'd love to hear what you think of my portfolio. Feedback helps me grow, so feel free to share encouragement or suggestions.</p>
+      <p class="hand" style="font-size:1.6rem;color:var(--gold-ink);margin-top:1.4rem">thank you for stopping by ♡</p>
+    </div>
+
+    <form class="paper card" method="post">
+      <span class="tape" aria-hidden="true"></span>
+      <div class="field">
+        <label for="g-name">Your name</label>
+        <input id="g-name" type="text" name="Name" required autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="g-role">You are a…</label>
+        <select id="g-role" name="Who is leaving the note?">
+          <option>Classmate</option>
+          <option>Teacher / Instructor</option>
+          <option>Family or friend</option>
+          <option>Other visitor</option>
+        </select>
+      </div>
+      <fieldset>
+        <legend class="legend">How would you rate this portfolio?</legend>
+        <div class="stars">
+          <label><input type="radio" name="Portfolio rating" value="1"> 1</label>
+          <label><input type="radio" name="Portfolio rating" value="2"> 2</label>
+          <label><input type="radio" name="Portfolio rating" value="3"> 3</label>
+          <label><input type="radio" name="Portfolio rating" value="4"> 4</label>
+          <label><input type="radio" name="Portfolio rating" value="5"> 5</label>
+        </div>
+      </fieldset>
+      <div class="field">
+        <label for="g-msg">Your note</label>
+        <textarea id="g-msg" name="Message for Sam" required></textarea>
+      </div>
+      <div class="field">
+        <label for="g-email">Email <span class="opt">(optional, if you'd like a reply)</span></label>
+        <input id="g-email" type="email" name="email" autocomplete="email">
+      </div>
+      <button class="submit" type="submit">Pin my note</button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <span class="torn-top" aria-hidden="true"></span>
+  <div class="wrap foot">
+    <div>
+      <b>Sam D. Piamonte</b>
+      <p>BSIT-1D · Introduction to Computing · Granby Colleges of Science &amp; Technology</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="#home">Home</a><a href="#about">About</a><a href="#lessons">Lessons</a><a href="#assessments">Assessments</a><a href="#reflection">Reflection</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var t=document.querySelector('.toggle'),m=document.getElementById('menu');
+  t.addEventListener('click',function(){
+    var o=m.classList.toggle('open');
+    t.setAttribute('aria-expanded',o);
+    t.setAttribute('aria-label',o?'Close menu':'Open menu');
+  });
+  m.addEventListener('click',function(e){if(e.target.tagName==='A'){m.classList.remove('open');t.setAttribute('aria-expanded','false')}});
+
+  var btns=document.querySelectorAll('.filters button'),items=document.querySelectorAll('#gallery .frame');
+  btns.forEach(function(b){
+    b.addEventListener('click',function(){
+      var f=b.getAttribute('data-filter');
+      btns.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+      items.forEach(function(i){i.hidden=!(f==='all'||i.getAttribute('data-cat')===f)});
+    });
+  });
+
+  var links=document.querySelectorAll('.menu a'),secs=[];
+  links.forEach(function(a){var s=document.querySelector(a.getAttribute('href'));if(s)secs.push([s,a])});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){secs.forEach(function(p){p[1].classList.toggle('active',p[0]===e.target)})}});
+    },{rootMargin:'-45% 0px -50% 0px'});
+    secs.forEach(function(p){io.observe(p[0])});
+  }
+})();
+</script>
+</body>
+</html>
